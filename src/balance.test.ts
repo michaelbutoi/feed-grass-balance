@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   BalanceInputs,
   DEFAULT_INPUTS,
@@ -35,6 +35,10 @@ describe("classifyWeek", () => {
 
   it("is a surplus when the margin is exactly the threshold", () => {
     expect(classifyWeek(1100, 1000, 10)).toBe("surplus");
+  });
+
+  it("is a surplus when supply is just above the tight margin threshold", () => {
+    expect(classifyWeek(1101, 1000, 10)).toBe("surplus");
   });
 
   it("is a surplus when supply is well above demand", () => {
