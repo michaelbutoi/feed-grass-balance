@@ -1,0 +1,71 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feed vs Grass Balance Calculator</title>
+    <meta name="description" content="Enter herd size, feed per cow and pasture growth to see the weekly feed surplus or shortfall." />
+  </head>
+  <body>
+    <main>
+      <h1>Feed vs Grass Balance Calculator</h1>
+      <p class="lede">
+        How much feed does the herd need each week, and how much does the
+        pasture grow? A simple model for illustration, not farm advice. The
+        starting numbers are made up.
+      </p>
+
+      <form id="inputs" class="grid" aria-label="Herd and pasture inputs">
+        <label>Cows
+          <input name="cows" type="number" min="0" step="1" value="100" />
+        </label>
+        <label>Intake per cow
+          <span class="unit">kg DM / cow / day</span>
+          <input name="intake" type="number" min="0" step="0.5" value="16" />
+        </label>
+        <label>Bought-in feed per cow
+          <span class="unit">kg DM / cow / day</span>
+          <input name="supplement" type="number" min="0" step="0.5" value="3" />
+        </label>
+        <label>Hectares grazed
+          <input name="hectares" type="number" min="0" step="0.5" value="40" />
+        </label>
+        <label>Pasture growth
+          <span class="unit">kg DM / ha / day</span>
+          <input name="growth" type="number" min="0" step="1" value="40" />
+        </label>
+        <label>Opening pasture cover
+          <span class="unit">kg DM</span>
+          <input name="opening" type="number" min="0" step="100" value="0" />
+        </label>
+        <label>Weeks
+          <input name="weeks" type="number" min="1" max="26" step="1" value="8" />
+        </label>
+        <label>"Tight" below
+          <span class="unit">% margin over demand</span>
+          <input name="tight" type="number" min="0" step="1" value="10" />
+        </label>
+      </form>
+
+      <details>
+        <summary>Different growth rate each week (optional)</summary>
+        <p class="hint">
+          One value per week, separated by commas, in kg DM / ha / day. Leave
+          empty to use the single rate above.
+        </p>
+        <input id="growth-weekly" type="text" placeholder="e.g. 45, 42, 38, 30, 25, 25, 28, 32" />
+      </details>
+
+      <p id="error" role="alert" hidden></p>
+      <p id="summary" aria-live="polite"></p>
+      <div id="chart"></div>
+      <div id="table"></div>
+
+      <p class="foot">
+        DM = dry matter. Model and limits are described in the
+        <a href="https://github.com/michaelbutoi/feed-grass-balance#readme">README</a>.
+      </p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
