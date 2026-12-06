@@ -1,4 +1,4 @@
-﻿# Feed vs Grass Balance Calculator
+# Feed vs Grass Balance Calculator
 
 A small web page for a pasture-based dairy farm question: **will the grass I'm growing cover what the herd needs, week by week?** Enter herd size, intake per cow and pasture growth, and it shows the weekly surplus or shortfall on a chart.
 
@@ -54,3 +54,7 @@ npm test
 npm run dev
 npm run build
 ```
+
+## Design and testing notes
+
+I chose the problem and set the starting rules: the units, the 8-week default view, and what counts as a shortfall. To check the core rule in `balance.ts` (`classifyWeek`), I changed the first `<` to `<=` so a week that exactly meets demand became a shortfall, confirmed the right test failed (`is tight, not a shortfall, when supply exactly meets demand`), and changed it back. I also added the boundary test `is a surplus when supply is just above the tight margin threshold`.
