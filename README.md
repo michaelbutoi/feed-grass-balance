@@ -2,7 +2,7 @@
 
 A small web page for a pasture-based dairy farm question: **will the grass I'm growing cover what the herd needs, week by week?** Enter herd size, intake per cow and pasture growth, and it shows the weekly surplus or shortfall on a chart.
 
-Live demo: https://michaelbutoi.github.io/feed-grass-balance/ (once published)
+Live demo: https://michaelbutoi.github.io/feed-grass-balance/
 
 All starting numbers are **made up** for illustration. No real farm data is in this repo. This is a simple model, **not farm advice**.
 
